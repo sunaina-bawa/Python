@@ -1,6 +1,9 @@
 print("Welcome to the Student Data Organizer!")
 
-def display_menu():
+students = []
+all_subjects = set()
+
+while True:
     print("\nSelect an option:")
     print("1. Add Student")
     print("2. Display All Students")
@@ -8,18 +11,7 @@ def display_menu():
     print("4. Delete Student")
     print("5. Display Subjects Offered")
     print("6. Exit")
-
-students = []
-
-
-all_subjects = set()
-
-
-
-while True:
-    display_menu()
     choice = input("Enter your choice: ")
-
     if choice == "1":
         student_id = int(input("Student ID: "))  
         name = input("Name: ")
@@ -27,8 +19,6 @@ while True:
         grade = input("Grade: ")
         dob = input("Date of Birth (YYYY-MM-DD): ")
         subjects = input("Subjects (comma-separated): ").split(",")
-
-        
         subjects = [s.strip() for s in subjects]
 
 
@@ -42,15 +32,12 @@ while True:
             "grade": grade,
             "subjects": subjects
         }
-
         students.append(student_data)
 
         all_subjects.update(subjects)
 
         print(f"\nStudent {name} added successfully!")
-
-    elif choice == "2":
-
+    elif choice=="2":
         if not students:
             print("No student records available.")
         else:
@@ -62,7 +49,6 @@ while True:
                 print("DOB: {}".format(dob))  
                 print(" ID: %d, Name: %s" % (sid, student['name'])) 
                 print("-" * 50)
-
     elif choice == "3":
         s_id = int(input("Enter Student ID to update: "))
 
@@ -113,3 +99,5 @@ while True:
 
     else:
         print("Invalid choice. Please try again.")
+    
+
